@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplashLoop – Bombes à Eau Réutilisables</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #00AAFF;
+      --teal: #00D4C8;
+      --sun: #FFD93D;
+      --navy: #0A1628;
+      --white: #FFFFFF;
+      --light: #E8F7FF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,170,255,0.15);
+    }
+    .logo {
+      font-family: 'Bungee', sans-serif;
+      font-size: 1.6rem;
+      color: var(--blue);
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--sun); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: var(--white); text-decoration: none; font-weight: 600;
+      font-size: .9rem; text-transform: uppercase; letter-spacing: .05em;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue); color: var(--navy) !important;
+      padding: .55rem 1.4rem; border-radius: 50px;
+    }
+    .nav-cta:hover { background: var(--teal); color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,170,255,0.18) 0%, transparent 65%);
+    }
+
+    /* Bubbles */
+    .bubbles { position: absolute; inset: 0; pointer-events: none; }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(0,212,200,0.5), rgba(0,170,255,0.1));
+      border: 1px solid rgba(0,170,255,0.3);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1); opacity: .6; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,170,255,.15);
+      border: 1px solid rgba(0,170,255,.4);
+      color: var(--teal);
+      font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Bungee', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    h1 .accent { color: var(--blue); }
+    h1 .sun { color: var(--sun); }
+
+    .hero-sub {
+      max-width: 540px;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-block; padding: .85rem 2.2rem;
+      border-radius: 50px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: var(--navy);
+      box-shadow: 0 8px 30px rgba(0,170,255,.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.35);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* big splash SVG */
+    .splash-wrap {
+      margin-top: 4rem;
+      position: relative;
+      width: min(420px, 90vw);
+    }
+    .splash-wrap svg { width: 100%; filter: drop-shadow(0 20px 60px rgba(0,170,255,.5)); }
+    .splash-count {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      text-align: center;
+    }
+    .splash-count .big { font-family: 'Bungee', sans-serif; font-size: 3.5rem; color: var(--white); line-height:1; }
+    .splash-count .lbl { font-size: .75rem; color: rgba(255,255,255,.6); letter-spacing: .1em; text-transform: uppercase; }
+
+    /* Scroll arrow */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      opacity: .45; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .arrow { width: 20px; height: 20px; border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+      transform: rotate(45deg); animation: bounce 1.4s infinite; }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+
+    /* ── STATS ── */
+    #stats {
+      background: rgba(0,170,255,.07);
+      border-top: 1px solid rgba(0,170,255,.12);
+      border-bottom: 1px solid rgba(0,170,255,.12);
+      padding: 3.5rem 5%;
+      display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center; padding: 1rem 2.5rem;
+      border-right: 1px solid rgba(255,255,255,.1);
+    }
+    .stat:last-child { border: none; }
+    .stat .num {
+      font-family: 'Bungee', sans-serif;
+      font-size: 2.8rem; color: var(--blue); line-height: 1;
+    }
+    .stat .desc { font-size: .85rem; color: rgba(255,255,255,.55); margin-top: .3rem; }
+
+    /* ── HOW IT WORKS ── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: .8rem;
+    }
+    h2 {
+      font-family: 'Bungee', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1; margin-bottom: 1.2rem;
+    }
+    .section-sub { color: rgba(255,255,255,.6); font-size: 1.05rem; line-height: 1.7; max-width: 520px; }
+
+    #how { background: linear-gradient(180deg, var(--navy) 0%, #061020 100%); }
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .step {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(0,170,255,.15);
+      border-radius: 20px; padding: 2rem;
+      transition: border-color .3s, transform .3s;
+      position: relative; overflow: hidden;
+    }
+    .step::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,170,255,.05), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .step:hover { border-color: rgba(0,170,255,.5); transform: translateY(-4px); }
+    .step:hover::before { opacity: 1; }
+    .step-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .step h3 { font-family: 'Bungee', sans-serif; font-size: 1.15rem; margin-bottom: .6rem; color: var(--white); }
+    .step p { font-size: .9rem; line-height: 1.65; color: rgba(255,255,255,.6); }
+
+    /* ── FEATURES ── */
+    #features { background: #061020; }
+    .features-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; margin-top: 3rem;
+    }
+    .feature-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .feat {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem;
+      border-radius: 14px;
+      transition: background .3s;
+    }
+    .feat:hover { background: rgba(0,170,255,.06); }
+    .feat-icon {
+      flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0,170,255,.25), rgba(0,212,200,.1));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .feat h4 { font-weight: 700; margin-bottom: .3rem; font-size: 1rem; }
+    .feat p { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+    .visual-blob {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .blob-svg { width: 100%; max-width: 380px; }
+    .blob-inner {
+      position: absolute;
+      font-family: 'Bungee', sans-serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .blob-inner .eco { font-size: 3rem; }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--navy); }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .product-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 24px; overflow: hidden;
+      transition: transform .3s, border-color .3s;
+    }
+    .product-card:hover { transform: translateY(-6px); border-color: rgba(0,170,255,.35); }
+    .product-img {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      position: relative; overflow: hidden;
+    }
+    .product-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: inherit; filter: blur(30px); opacity: .5; z-index: 0;
+    }
+    .product-img span { position: relative; z-index: 1; }
+    .card-blue  { background: linear-gradient(135deg, #003a5c, #00aaff22); }
+    .card-teal  { background: linear-gradient(135deg, #003d3b, #00d4c822); }
+    .card-sun   { background: linear-gradient(135deg, #3d2e00, #ffd93d22); }
+    .card-pink  { background: linear-gradient(135deg, #3d002a, #ff69b422); }
+    .product-info { padding: 1.5rem; }
+    .product-info .tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: .5rem;
+    }
+    .product-info h3 { font-family: 'Bungee', sans-serif; font-size: 1.1rem; margin-bottom: .5rem; }
+    .product-info p { font-size: .85rem; color: rgba(255,255,255,.55); line-height: 1.55; margin-bottom: 1.2rem; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-family: 'Bungee', sans-serif; font-size: 1.5rem; color: var(--sun); }
+    .add-btn {
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      border: none; color: var(--navy); font-weight: 700; font-size: .85rem;
+      padding: .55rem 1.2rem; border-radius: 50px; cursor: pointer;
+      transition: transform .2s;
+    }
+    .add-btn:hover { transform: scale(1.05); }
+
+    /* ── ECO ── */
+    #eco {
+      background: linear-gradient(135deg, #003a2e 0%, #061020 100%);
+      border-top: 1px solid rgba(0,212,200,.15);
+    }
+    .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 2rem; }
+    .eco-numbers { display: flex; flex-direction: column; gap: 1.5rem; }
+    .eco-num {
+      padding: 1.5rem;
+      background: rgba(0,212,200,.07);
+      border: 1px solid rgba(0,212,200,.2);
+      border-radius: 16px;
+    }
+    .eco-num .big { font-family: 'Bungee', sans-serif; font-size: 2.5rem; color: var(--teal); }
+    .eco-num .desc { color: rgba(255,255,255,.6); font-size: .9rem; margin-top: .2rem; }
+    .eco-text { font-size: 1.05rem; color: rgba(255,255,255,.7); line-height: 1.8; }
+    .eco-text p + p { margin-top: 1rem; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: #061020; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .testi {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 1.8rem;
+    }
+    .stars { color: var(--sun); font-size: 1.1rem; margin-bottom: 1rem; }
+    .testi p { font-size: .95rem; line-height: 1.7; color: rgba(255,255,255,.75); font-style: italic; margin-bottom: 1.2rem; }
+    .author { display: flex; align-items: center; gap: .8rem; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem; color: var(--navy);
+    }
+    .author-name { font-weight: 700; font-size: .9rem; }
+    .author-sub { font-size: .75rem; color: rgba(255,255,255,.4); }
+
+    /* ── CTA BAND ── */
+    #cta-band {
+      padding: 6rem 5%;
+      text-align: center;
+      background: linear-gradient(135deg, #001d3d 0%, #003354 100%);
+      border-top: 1px solid rgba(0,170,255,.2);
+      position: relative; overflow: hidden;
+    }
+    #cta-band::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: rgba(0,170,255,.08);
+      top: -200px; left: 50%; transform: translateX(-50%);
+    }
+    #cta-band h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; position: relative; }
+    #cta-band p { color: rgba(255,255,255,.6); font-size: 1.1rem; margin-bottom: 2.5rem; position: relative; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #04101e;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 3rem 5%;
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      justify-content: space-between; align-items: center;
+    }
+    .footer-logo { font-family: 'Bungee', sans-serif; font-size: 1.3rem; color: var(--blue); }
+    .footer-logo span { color: var(--sun); }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,.4); text-decoration: none; font-size: .85rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { color: rgba(255,255,255,.3); font-size: .8rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .features-layout, .eco-grid { grid-template-columns: 1fr; }
+      .visual-blob { display: none; }
+      .stat { border: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .arrow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Splash<span>Loop</span></div>
+  <ul>
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#products">Produits</a></li>
+    <li><a href="#eco">Éco-impact</a></li>
+    <li><a href="#products" class="nav-cta">Acheter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="bubbles" id="bubbles"></div>
+
+  <div class="hero-badge">💧 Zéro plastique à usage unique</div>
+  <h1>L'été <span class="accent">sans</span><br>la <span class="sun">culpabilité</span></h1>
+  <p class="hero-sub">Des bombes à eau qui se rechargent en 2 secondes et durent des étés entiers. Le fun, enfin durable.</p>
+  <div class="btn-group">
+    <a href="#products" class="btn btn-primary">Découvrir les packs</a>
+    <a href="#how" class="btn btn-outline">Voir comment ça marche</a>
+  </div>
+
+  <div class="splash-wrap">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sg" cx="40%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#00D4C8" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#00AAFF" stop-opacity=".5"/>
+        </radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="200" cy="220" rx="160" ry="40" fill="#00AAFF" opacity=".18"/>
+      <path d="M200 80 C160 140, 120 190, 120 240 C120 290 160 330 200 330 C240 330 280 290 280 240 C280 190 240 140 200 80Z"
+            fill="url(#sg)" filter="url(#glow)" opacity=".92"/>
+      <ellipse cx="175" cy="200" rx="18" ry="35" fill="white" opacity=".25" transform="rotate(-15 175 200)"/>
+      <circle cx="105" cy="285" r="14" fill="#00D4C8" opacity=".7"/>
+      <circle cx="295" cy="285" r="10" fill="#00AAFF" opacity=".6"/>
+      <circle cx="130" cy="260" r="7"  fill="#00D4C8" opacity=".5"/>
+      <circle cx="270" cy="260" r="5"  fill="#00AAFF" opacity=".5"/>
+      <circle cx="80"  cy="310" r="6"  fill="#00AAFF" opacity=".4"/>
+      <circle cx="320" cy="310" r="8"  fill="#00D4C8" opacity=".4"/>
+      <path d="M60 200 Q50 160 80 140" stroke="#FFD93D" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <polygon points="78,130 88,148 68,144" fill="#FFD93D"/>
+      <path d="M340 200 Q350 160 320 140" stroke="#FFD93D" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <polygon points="322,130 312,148 332,144" fill="#FFD93D"/>
+    </svg>
+    <div class="splash-count">
+      <div class="big">∞</div>
+      <div class="lbl">utilisations</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Défiler</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat"><div class="num">2s</div><div class="desc">pour remplir</div></div>
+  <div class="stat"><div class="num">0</div><div class="desc">déchet plastique</div></div>
+  <div class="stat"><div class="num">5★</div><div class="desc">avis clients</div></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Comment ça marche</div>
+  <h2>Remplir. Lancer.<br>Rincer. Recommencer.</h2>
+  <p class="section-sub">Aucun plastique à jeter, aucune préparation longue. Juste du fun en boucle infinie.</p>
+
+  <div class="how-grid">
+    <div class="step">
+      <div class="step-icon">🚿</div>
+      <h3>Remplissage magnétique</h3>
+      <p>Passez la bombe sous un robinet ou dans un seau. La fermeture magnétique se scelle instantanément en 2 secondes chrono.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🎯</div>
+      <h3>Lancez !</h3>
+      <p>Une trajectoire parfaite grâce à la forme aérodynamique. Elle s'ouvre à l'impact pour une explosion d'eau maximale.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">♻️</div>
+      <h3>Récupérez</h3>
+      <p>La bombe reste entière — elle ne se déchire pas. Ramassez-la, le jeu continue. Pas un bout de plastique au sol.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🧼</div>
+      <h3>Lavage facile</h3>
+      <p>Rincez à l'eau claire après utilisation. Propre, hygiénique et prête pour la prochaine bataille dès le lendemain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">Pourquoi SplashLoop</div>
+  <h2>Conçue pour durer<br>des étés entiers</h2>
+
+  <div class="features-layout">
+    <div class="feature-list">
+      <div class="feat">
+        <div class="feat-icon">🧲</div>
+        <div>
+          <h4>Fermeture magnétique brevetée</h4>
+          <p>Aucun nœud, aucun clip. Le champ magnétique retient l'eau jusqu'à l'impact.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🌿</div>
+        <div>
+          <h4>Silicone alimentaire</h4>
+          <p>Matériau certifié, sans BPA, doux pour les enfants même les plus jeunes.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">💪</div>
+        <div>
+          <h4>Résistante à 2000+ lancers</h4>
+          <p>Testée en laboratoire pour survivre à vos étés les plus épiques.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🎨</div>
+        <div>
+          <h4>12 couleurs pour faire vos équipes</h4>
+          <p>Rouge vs Bleu, chaque camp reconnaît ses munitions d'un coup d'œil.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🏖️</div>
+        <div>
+          <h4>Flotte sur l'eau</h4>
+          <p>À la piscine, à la plage — elles ne coulent pas, elles restent en jeu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-blob">
+      <svg class="blob-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg2" cx="40%" cy="40%">
+            <stop offset="0%" stop-color="#00D4C8" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#00AAFF" stop-opacity=".08"/>
+          </radialGradient>
+        </defs>
+        <path d="M180 30 C270 20 340 90 340 180 C340 280 270 340 180 340 C80 340 20 270 20 180 C20 80 90 40 180 30Z"
+              fill="url(#bg2)" stroke="rgba(0,170,255,.3)" stroke-width="1.5"/>
+        <circle cx="180" cy="160" r="55" fill="#00AAFF" opacity=".25"/>
+        <circle cx="180" cy="155" r="40" fill="#00D4C8" opacity=".35"/>
+        <ellipse cx="165" cy="145" rx="12" ry="20" fill="white" opacity=".2" transform="rotate(-20 165 145)"/>
+        <circle cx="100" cy="120" r="25" fill="#00AAFF" opacity=".2"/>
+        <circle cx="260" cy="230" r="20" fill="#00D4C8" opacity=".2"/>
+        <circle cx="240" cy="110" r="15" fill="#FFD93D" opacity=".25"/>
+        <circle cx="120" cy="250" r="12" fill="#00AAFF" opacity=".2"/>
+      </svg>
+      <div class="blob-inner">
+        <div class="eco">💧</div>
+        <div>Silicone<br>alimentaire<br>certifié</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label">Nos packs</div>
+  <h2>Choisissez votre<br>arsenal aquatique</h2>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img card-blue"><span>💧</span></div>
+      <div class="product-info">
+        <div class="tag">Pour essayer</div>
+        <h3>1 SplashLoop</h3>
+        <p>La bombe à eau réutilisable SplashLoop à l'unité — idéale pour découvrir la qualité du produit avant de commander plus.</p>
+        <div class="price-row">
+          <div class="price">4,99€</div>
+          <button class="add-btn" onclick="window.open('https://buy.stripe.com/3cI3cp3CP3FE0vl1Xi4sE01','_blank')">Acheter →</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img card-teal"><span>💦</span></div>
+      <div class="product-info">
+        <div class="tag">Pour 2 joueurs</div>
+        <h3>4 SplashLoop</h3>
+        <p>Le pack duo parfait pour s'initier aux batailles d'eau sans déchet, en famille ou entre amis.</p>
+        <div class="price-row">
+          <div class="price">15,99€</div>
+          <button class="add-btn" onclick="window.open('https://buy.stripe.com/cNicMZ0qD6RQ0vlbxS4sE02','_blank')">Acheter →</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img card-sun"><span>🌊</span></div>
+      <div class="product-info">
+        <div class="tag">Le plus vendu ⭐</div>
+        <h3>8 SplashLoop</h3>
+        <p>Le pack idéal pour des batailles intenses à 4 joueurs. Le meilleur rapport quantité / plaisir.</p>
+        <div class="price-row">
+          <div class="price">29,99€</div>
+          <button class="add-btn" onclick="window.open('https://buy.stripe.com/9B6aER0qD6RQ7XNbxS4sE03','_blank')">Acheter →</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img card-pink"><span>☀️</span></div>
+      <div class="product-info">
+        <div class="tag">Pour toute la famille</div>
+        <h3>12 SplashLoop</h3>
+        <p>Parfait pour les grandes tablées estivales — assez de munitions pour que tout le monde joue en même temps.</p>
+        <div class="price-row">
+          <div class="price">49,99€</div>
+          <button class="add-btn" onclick="window.open('https://buy.stripe.com/cNi14h5KX1xw1zp31m4sE04','_blank')">Acheter →</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img card-blue" style="background: linear-gradient(135deg, #1a003d, #6600ff22);"><span>🏆</span></div>
+      <div class="product-info">
+        <div class="tag">Guerre de l'eau totale</div>
+        <h3>24 SplashLoop</h3>
+        <p>Le kit ultime pour les grandes fêtes et colonies de vacances. Des munitions pour des heures de jeu non-stop.</p>
+        <div class="price-row">
+          <div class="price">89,99€</div>
+          <button class="add-btn" onclick="window.open('https://buy.stripe.com/dRm6oB5KXa4291ReK44sE05','_blank')">Acheter →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECO IMPACT -->
+<section id="eco">
+  <div class="section-label">Impact environnemental</div>
+  <h2>Jouer sans<br>abîmer la planète</h2>
+
+  <div class="eco-grid">
+    <div class="eco-numbers">
+      <div class="eco-num">
+        <div class="big">-99%</div>
+        <div class="desc">de plastique par rapport aux ballons classiques</div>
+      </div>
+      <div class="eco-num">
+        <div class="big">3 ans</div>
+        <div class="desc">de durée de vie garantie en utilisation normale</div>
+      </div>
+      <div class="eco-num">
+        <div class="big">0 micro-plastique</div>
+        <div class="desc">le silicone alimentaire ne se fragmente pas</div>
+      </div>
+    </div>
+
+    <div class="eco-text">
+      <p>Chaque été, des millions de ballons à eau en latex et plastique jonchent les jardins, les plages et les parcs. Ils mettent des années à se dégrader et libèrent des micro-plastiques dans les sols et les cours d'eau.</p>
+      <p>SplashLoop a été conçu dès le départ avec une seule obsession : reproduire la joie de la bombe à eau sans aucun déchet. Un seul Pack Family remplace environ <strong style="color:var(--teal)">10 000 ballons à usage unique</strong> sur sa durée de vie.</p>
+      <p>Pour chaque commande passée, nous plantons un arbre avec notre partenaire <strong style="color:var(--teal)">Reforest'Action</strong>. Parce que s'amuser et agir, c'est compatible.</p>
+      <a href="#products" class="btn btn-primary" style="margin-top:1.5rem; display:inline-block;">Je passe à SplashLoop</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Ce qu'ils disent</div>
+  <h2>Des familles conquises</h2>
+
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>« On a utilisé les 12 SplashLoop pendant tout le mois d'août. Les enfants ont adoré — et moi aussi ! Fini le ramassage de bouts de ballons partout dans le jardin. »</p>
+      <div class="author">
+        <div class="avatar">ML</div>
+        <div><div class="author-name">Marie-Laure D.</div><div class="author-sub">Maman de 3 enfants · Lyon</div></div>
+      </div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>« J'ai offert les 8 SplashLoop pour l'anniversaire de mon fils. La fermeture magnétique est géniale — même les petits remplissent tout seuls en quelques secondes. »</p>
+      <div class="author">
+        <div class="avatar">TC</div>
+        <div><div class="author-name">Thomas C.</div><div class="author-sub">Papa de 2 garçons · Bordeaux</div></div>
+      </div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>« Utilisées en animation de colonie de vacances avec 40 enfants. Aucune casse, aucun déchet. La qualité est vraiment au rendez-vous. On a commandé 3 fois les 24 SplashLoop ! »</p>
+      <div class="author">
+        <div class="avatar">SF</div>
+        <div><div class="author-name">Sophie F.</div><div class="author-sub">Animatrice · Marseille</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <h2>Prêt pour la <span style="color:var(--blue)">plus grande</span><br>bataille de l'été ?</h2>
+  <p>Livraison offerte dès 49€ · Aucun retour accepté · Paiement sécurisé</p>
+  <div class="btn-group" style="justify-content:center">
+    <a href="#products" class="btn btn-primary">Voir les packs →</a>
+    <a href="#eco" class="btn btn-outline">Notre engagement écolo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Splash<span>Loop</span></div>
+  <div class="footer-links">
+    <a href="#">À propos</a>
+    <a href="#">FAQ</a>
+    <a href="#">Livraison</a>
+    <a href="#">Contact</a>
+    <a href="#">Mentions légales</a>
+  </div>
+  <div class="footer-copy">© 2026 SplashLoop · Fait avec 💙 et zéro plastique</div>
+</footer>
+
+<script>
+  const container = document.getElementById('bubbles');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 20 + Math.random() * 80;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      bottom:${-size}px;
+      animation-duration:${8 + Math.random()*12}s;
+      animation-delay:${Math.random()*8}s;
+    `;
+    container.appendChild(b);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.step, .feat, .product-card, .testi, .eco-num').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
